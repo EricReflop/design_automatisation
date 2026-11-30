@@ -1,0 +1,81 @@
+/*
+ * Tokens du design system « Marée Sonore » (Figma › 1 · Fondations).
+ * Les noms reprennent ceux des variables Figma : color/bg/page → --color-bg-page, etc.
+ */
+
+:root {
+  /* Couleurs primitives */
+  --brand-100: #ffe3e0;
+  --brand-300: #ff9c94;
+  --brand-400: #ff7469;
+  --brand-500: #ff5a4f;
+  --brand-700: #c93a30;
+  --brand-900: #7a1f19;
+  --sun-400: #ffc857;
+  --ink-900: #0b1224;
+  --ink-800: #121c36;
+  --ink-700: #1e2b4d;
+  --ink-500: #5b6b8f;
+  --ink-300: #a7b1c8;
+  --ink-100: #e6eaf2;
+  --ink-50: #f5f7fb;
+  --white: #ffffff;
+
+  /* Espacements */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --spacing-4xl: 96px;
+
+  /* Rayons */
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  /* Typographie */
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
+}
+
+/* Couleurs sémantiques · Mode clair */
+:root,
+[data-theme='light'] {
+  --color-bg-page: var(--ink-50);
+  --color-bg-surface: var(--ink-100);
+  --color-bg-surface-alt: var(--ink-300);
+  --color-bg-inverse: var(--ink-900);
+  --color-text-primary: var(--ink-900);
+  --color-text-secondary: var(--ink-500);
+  --color-text-on-inverse: var(--ink-50);
+  --color-text-on-action: var(--ink-900);
+  --color-action-primary: var(--brand-500);
+  --color-action-primary-hover: var(--brand-300);
+  --color-action-outline: var(--ink-900);
+  --color-border-default: var(--ink-100);
+  --color-accent-highlight: var(--sun-400);
+}
+
+/* Couleurs sémantiques · Mode sombre (mode utilisé par le site) */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg-page: var(--ink-900);
+  --color-bg-surface: var(--ink-800);
+  --color-bg-surface-alt: var(--ink-700);
+  --color-bg-inverse: var(--ink-800);
+  --color-text-primary: var(--ink-50);
+  --color-text-secondary: var(--ink-300);
+  --color-text-on-inverse: var(--ink-50);
+  --color-text-on-action: var(--ink-900);
+  --color-action-primary: var(--brand-400);
+  --color-action-primary-hover: var(--brand-300);
+  --color-action-outline: var(--ink-50);
+  --color-border-default: var(--ink-700);
+  --color-accent-highlight: var(--sun-400);
+}

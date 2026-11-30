@@ -1,0 +1,16 @@
+---
+import Eyebrow from './atomes/Eyebrow.astro';
+interface Props { surtitre: string; titre: string; intro: string }
+const { surtitre, titre, intro } = Astro.props;
+---
+<section class="page-title">
+  <Eyebrow>{surtitre}</Eyebrow>
+  <h1>{titre}</h1>
+  <p>{intro}</p>
+</section>
+
+<style>
+  .page-title { display: flex; flex-direction: column; gap: var(--spacing-lg); padding: var(--spacing-4xl) var(--spacing-3xl); background: var(--color-bg-surface); }
+  p { max-width: 680px; color: var(--color-text-secondary); font-size: 1.125rem; }
+  @media (max-width: 900px) { .page-title { padding: var(--spacing-3xl) 1.25rem; } }
+</style>

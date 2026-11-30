@@ -1,0 +1,64 @@
+@import '@fontsource/syne/700.css';
+@import '@fontsource/syne/800.css';
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/700.css';
+@import '@fontsource/dm-mono/500.css';
+@import './tokens.css';
+@import './atomes.css';
+@import './ilots.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+h1, h2, h3, p, ul, dl, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; }
+/* Display (72/72, -2) */
+h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); overflow-wrap: break-word; line-height: 1; letter-spacing: -0.02em; }
+/* Titre/H1 (48/52, -1) */
+h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -0.01em; }
+/* Titre/H3 (22/28) */
+h3 { font-size: 1.375rem; line-height: 1.27; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button, a, input { outline: none; }
+:focus-visible { box-shadow: 0 0 0 3px var(--color-bg-page), 0 0 0 6px var(--color-accent-highlight); }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.muted { color: var(--color-text-secondary); }
+
+/* Texte/Label · DM Mono 12/16, +8 % */
+.label, .eyebrow {
+  font-family: var(--font-mono); font-weight: 500; font-size: 0.75rem; line-height: 1rem;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.eyebrow { color: var(--color-action-primary); }
+
+.section { padding: var(--spacing-4xl) var(--spacing-3xl); }
+.section > h2 { margin-top: var(--spacing-sm); margin-bottom: var(--spacing-xl); }
+.section--alt { background: var(--color-bg-surface-alt); }
+
+.reveal { animation: reveal 0.7s ease both; animation-timeline: view(); animation-range: entry 5% cover 25%; }
+@keyframes reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 900px) {
+  .section { padding: var(--spacing-3xl) 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .reveal { animation: none; }
+}

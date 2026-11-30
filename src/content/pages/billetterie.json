@@ -1,0 +1,18 @@
+{
+  "titreSeo": "Billetterie · Marée Sonore",
+  "surtitre": "Billetterie 2027",
+  "titre": "Choisissez votre dose de live.",
+  "intro": "Sélectionnez une formule, ajustez la quantité et vérifiez votre total. Aucun paiement réel ne sera demandé.",
+  "tagVedette": "Le plus choisi",
+  "recapSurtitre": "Votre sélection",
+  "quantite": "Quantité",
+  "total": "Total",
+  "bouton": "Confirmer ma réservation",
+  "mentions": "Simulation uniquement · Aucun paiement réel",
+  "confirmation": {
+    "surtitre": "Commande fictive confirmée",
+    "titre": "Vos amplis sont prêts.",
+    "texte": "Votre réservation de {quantite} × {pass} a bien été simulée. Aucun paiement n’a été effectué.",
+    "bouton": "Modifier ma sélection"
+  }
+}

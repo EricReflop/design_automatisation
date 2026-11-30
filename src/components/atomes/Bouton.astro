@@ -1,0 +1,14 @@
+---
+interface Props {
+  href?: string;
+  type?: 'primaire' | 'secondaire' | 'inverse';
+  taille?: 'm' | 'l';
+  disabled?: boolean;
+  class?: string;
+}
+const { href, type = 'primaire', taille = 'm', disabled = false, class: cls } = Astro.props;
+const classes = ['button', type !== 'primaire' && `button--${type}`, taille === 'l' && 'button--l', cls];
+---
+{href && !disabled
+  ? <a href={href} class:list={classes}><slot /></a>
+  : <button type="button" class:list={classes} disabled={disabled}><slot /></button>}

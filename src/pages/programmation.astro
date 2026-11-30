@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import CarteArtiste from '../components/molecules/CarteArtiste.astro';
+import { getArtistes, jourDe, pages } from '../lib/contenu';
+import { SCENES } from '../content.config';
+
+const t = pages.programmation;
+const artistes = await getArtistes();
+// Les jours proposés dans les filtres sont déduits des dates des artistes.
+const jours = [...new Set(artistes.map((a) => jourDe(a.data.date)))];
+const scenes = SCENES.filter((s) => artistes.some((a) => a.data.scene === s));
+const pluriel = (n: number) => `${n} artiste${n > 1 ? 's' : ''}`;
+---
+<Base titre={t.titreSeo}>
+  <PageTitle surtitre={t.surtitre} titre={t.titre} intro={t.intro} />
+  <section class="section program-section" data-programmation>
+    <div class="filters">
+      <fieldset>
+        <legend class="label">{t.filtreJour}</legend>
+        <div class="filter-list">
+          <button type="button" class="filter active" aria-pressed="true" data-filtre="jour" data-valeur="">{t.tousLesJours}</button>
+          {jours.map((j) => <button type="button" class="filter" aria-pressed="false" data-filtre="jour" data-valeur={j}>{j}</button>)}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="label">{t.filtreScene}</legend>
+        <div class="filter-list">
+          <button type="button" class="filter active" aria-pressed="true" data-filtre="scene" data-valeur="">{t.toutesLesScenes}</button>
+          {scenes.map((s) => <button type="button" class="filter" aria-pressed="false" data-filtre="scene" data-valeur={s}>{s.replace('Scène ', '')}</button>)}
+        </div>
+      </fieldset>
+    </div>
+    <p class="result-count" role="status">{pluriel(artistes.length)}</p>
+    <div class="artist-grid">
+      {artistes.map((a) => <CarteArtiste artiste={a} titre="h2" />)}
+    </div>
+  </section>
+</Base>
+
+<script>
+  const racine = document.querySelector<HTMLElement>('[data-programmation]');
+  if (racine) {
+    const filtres = { jour: '', scene: '' } as Record<string, string>;
+    const cartes = [...racine.querySelectorAll<HTMLElement>('.artist-card')];
+    const compteur = racine.querySelector('.result-count')!;
+    racine.querySelectorAll<HTMLButtonElement>('[data-filtre]').forEach((bouton) => {
+      bouton.addEventListener('click', () => {
+        const cle = bouton.dataset.filtre!;
+        filtres[cle] = bouton.dataset.valeur ?? '';
+        racine.querySelectorAll<HTMLButtonElement>(`[data-filtre="${cle}"]`).forEach((b) => {
+          const actif = b === bouton;
+          b.classList.toggle('active', actif);
+          b.setAttribute('aria-pressed', String(actif));
+        });
+        let visibles = 0;
+        for (const carte of cartes) {
+          const ok = (!filtres.jour || carte.dataset.jour === filtres.jour) && (!filtres.scene || carte.dataset.scene === filtres.scene);
+          carte.hidden = !ok;
+          if (ok) visibles++;
+        }
+        compteur.textContent = `${visibles} artiste${visibles > 1 ? 's' : ''}`;
+      });
+    });
+  }
+</script>
+
+<style>
+  .filters { display: flex; justify-content: space-between; gap: var(--spacing-xl); padding-bottom: var(--spacing-xl); border-bottom: 1px solid var(--color-border-default); }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { margin-bottom: 0.75rem; color: var(--color-text-secondary); }
+  .filter-list { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .filter { min-height: 44px; padding: 0.7rem var(--spacing-md); border: 1px solid var(--color-border-default); border-radius: var(--radius-full); background: transparent; color: var(--color-text-primary); cursor: pointer; }
+  .filter:hover, .filter.active { border-color: var(--color-action-primary); background: var(--color-action-primary); color: var(--color-text-on-action); }
+  .result-count { margin: var(--spacing-xl) 0; color: var(--color-text-secondary); }
+  .artist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-lg); }
+  @media (max-width: 900px) {
+    .filters { flex-direction: column; }
+    .artist-grid { grid-template-columns: 1fr; }
+  }
+</style>

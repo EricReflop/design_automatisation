@@ -1,0 +1,7 @@
+[
+  { "id": "lieu", "ordre": 1, "question": "Où se déroule le festival ?", "reponse": "Le festival se tient à Reims, dans un site accessible en tram et à vélo. Le plan détaillé sera envoyé aux détenteurs de billets avant l’ouverture." },
+  { "id": "horaires", "ordre": 2, "question": "Quels sont les horaires ?", "reponse": "Ouverture à 16 h le vendredi, puis à 14 h le samedi et le dimanche. Les derniers concerts se terminent vers 1 h." },
+  { "id": "accessibilite", "ordre": 3, "question": "Le site est-il accessible aux personnes à mobilité réduite ?", "reponse": "Oui. Les trois scènes, les sanitaires et les espaces de restauration disposent de cheminements accessibles. Une plateforme dédiée est prévue devant chaque scène." },
+  { "id": "enfants", "ordre": 4, "question": "Puis-je venir avec des enfants ?", "reponse": "Oui, les mineurs sont les bienvenus accompagnés d’un adulte. Une protection auditive adaptée est vivement recommandée." },
+  { "id": "objets-interdits", "ordre": 5, "question": "Quels objets sont interdits ?", "reponse": "Les contenants en verre, objets dangereux et appareils photo professionnels sans accréditation sont interdits. Les gourdes vides sont acceptées." }
+]

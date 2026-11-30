@@ -1,0 +1,27 @@
+---
+import Tag from '../atomes/Tag.astro';
+import Bouton from '../atomes/Bouton.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { pass: CollectionEntry<'pass'>; tagVedette: string; boutonVedette: string; bouton: string }
+const { pass, tagVedette, boutonVedette, bouton } = Astro.props;
+const { nom, prix, resume, avantages, vedette } = pass.data;
+---
+<article class:list={['ticket-card', vedette && 'ticket-card--vedette']}>
+  {vedette && <Tag>{tagVedette}</Tag>}
+  <h3>{nom}</h3>
+  <strong class="price">{prix} €</strong>
+  <ul>
+    <li>✓ {resume}</li>
+    {avantages.map((a) => <li>✓ {a}</li>)}
+  </ul>
+  <Bouton href={`/billetterie?pass=${pass.id}`} type={vedette ? 'primaire' : 'secondaire'} class="ticket-cta">{vedette ? boutonVedette : bouton}</Bouton>
+</article>
+
+<style>
+  .ticket-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-md); padding: var(--spacing-xl); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-bg-surface); }
+  .ticket-card--vedette { border: 3px solid var(--color-action-primary); }
+  .price { font-family: var(--font-display); font-weight: 700; font-size: 3rem; line-height: 1.1; }
+  ul { margin: 0 0 auto; padding: 0; color: var(--color-text-secondary); list-style: none; }
+  .ticket-card :global(.ticket-cta) { width: 100%; }
+</style>

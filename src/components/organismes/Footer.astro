@@ -1,0 +1,27 @@
+---
+import Logo from '../atomes/Logo.astro';
+import { site } from '../../lib/contenu';
+---
+<footer class="footer">
+  <div class="footer-top">
+    <Logo />
+    <div class="socials">{site.reseaux.map(({ label, href }) => <a href={href}>{label}</a>)}</div>
+  </div>
+  <p>{site.footer.accroche}</p>
+  <nav aria-label="Navigation de pied de page">{site.footer.liens.map(({ label, href }) => <a href={href}>{label}</a>)}</nav>
+  <p class="muted">{site.footer.mentions}</p>
+</footer>
+
+<style>
+  .footer { display: flex; flex-direction: column; gap: var(--spacing-xl); padding: var(--spacing-3xl); }
+  .footer-top { display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-lg); }
+  .socials, nav { display: flex; gap: var(--spacing-xl); flex-wrap: wrap; }
+  a:not(.logo) { position: relative; font-weight: 500; }
+  a:not(.logo)::after { content: ''; position: absolute; left: 50%; bottom: -0.4rem; width: 24px; height: 3px; border-radius: var(--radius-full); background: var(--color-action-primary); transform: translateX(-50%) scaleX(0); transition: transform 0.2s; }
+  a:not(.logo):hover::after { transform: translateX(-50%) scaleX(1); }
+  @media (max-width: 900px) {
+    .footer { padding: var(--spacing-2xl) 1.25rem; }
+    .footer-top { align-items: flex-start; flex-direction: column; }
+    .socials, nav { gap: 1.25rem; }
+  }
+</style>

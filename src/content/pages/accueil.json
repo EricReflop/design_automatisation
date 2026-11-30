@@ -1,0 +1,43 @@
+{
+  "titreSeo": "Marée Sonore · Festival rock et alternatif à Reims",
+  "hero": {
+    "titre": ["Marée", "sonore"],
+    "texte": ["Trois jours. Les amplis à fond.", "Le rock et l’alternative prennent Reims."],
+    "boutonPrincipal": { "label": "Prendre mes billets", "href": "/billetterie" },
+    "boutonSecondaire": { "label": "Explorer la programmation", "href": "/programmation" }
+  },
+  "compteARebours": {
+    "surtitre": "Le premier riff dans",
+    "texte": "Après, attaquez… ouvrez la billetterie à 16 h."
+  },
+  "programmation": {
+    "surtitre": "Sélectif fictif · Programmation à confirmer",
+    "titre": "Du son brut. Des rencontres fortes.",
+    "nombre": 4
+  },
+  "chiffres": {
+    "items": [
+      { "valeur": "40", "label": "Artistes" },
+      { "valeur": "3", "label": "Scènes" },
+      { "valeur": "3", "label": "Jours de live" }
+    ],
+    "titre": ["Une ville.", "Toute une scène."],
+    "note": "Format prévisionnel de l’édition 2027"
+  },
+  "billetterie": {
+    "surtitre": "Billetterie · Tarifs indicatifs",
+    "titre": "Choisissez votre dose de live.",
+    "tagVedette": "La formule en rythme",
+    "boutonVedette": "Prendre mon pass 3 jours",
+    "bouton": "Choisir ce pass"
+  },
+  "infos": {
+    "surtitre": "Le lieu, ça se repère",
+    "titre": "Cap sur Reims.",
+    "blocs": [
+      { "label": "01 / Accès", "lignes": ["Reims, Grand Est.", "Le site précis et les itinéraires seront annoncés prochainement. Privilégiez le train et le covoiturage."] },
+      { "label": "02 / Horaires", "lignes": ["Du vendredi 16 au dimanche 18 juillet 2027.", "Ouverture prévisionnelle : 16 h le vendredi, 14 h le week-end."] }
+    ],
+    "bouton": { "label": "Toutes les infos pratiques", "href": "/infos-pratiques" }
+  }
+}

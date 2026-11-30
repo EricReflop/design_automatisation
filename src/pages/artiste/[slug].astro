@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Tag from '../../components/atomes/Tag.astro';
+import Eyebrow from '../../components/atomes/Eyebrow.astro';
+import Bouton from '../../components/atomes/Bouton.astro';
+import CarteArtiste from '../../components/molecules/CarteArtiste.astro';
+import { altArtiste, dateLongue, getArtistes, jourDe, pages, site, type Artiste } from '../../lib/contenu';
+
+export async function getStaticPaths() {
+  const artistes = await getArtistes();
+  return artistes.map((artiste) => ({ params: { slug: artiste.id }, props: { artiste } }));
+}
+
+const { artiste } = Astro.props as { artiste: Artiste };
+const t = pages.artiste;
+const { nom, genre, accroche, date, heure, scene, image, ecoute } = artiste.data;
+const { Content } = await render(artiste);
+const autres = await getArtistes();
+// Artistes similaires : même genre ou même jour d'abord, puis les autres.
+const similaires = autres
+  .filter((a) => a.id !== artiste.id)
+  .sort((a, b) => Number(b.data.genre === genre || jourDe(b.data.date) === jourDe(date)) - Number(a.data.genre === genre || jourDe(a.data.date) === jourDe(date)))
+  .slice(0, t.similaires.nombre);
+---
+<Base titre={`${nom} · ${site.nom}`} description={accroche}>
+  <section class="artist-hero">
+    <nav aria-label="Fil d’Ariane" class="breadcrumb"><a href="/programmation">{t.filAriane}</a> / <span aria-current="page">{nom}</span></nav>
+    <div class="artist-presentation">
+      <Image src={image} alt={altArtiste(artiste)} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 50vw" loading="eager" />
+      <div>
+        <Tag>{genre}</Tag>
+        <h1>{nom}</h1>
+        <p class="accroche">{accroche}</p>
+        <div class="bio"><Content /></div>
+        <dl>
+          <div><dt class="label">{t.labels.jour}</dt><dd>{jourDe(date)}<br />{dateLongue(date)}</dd></div>
+          <div><dt class="label">{t.labels.heure}</dt><dd>{heure}</dd></div>
+          <div><dt class="label">{t.labels.scene}</dt><dd>{scene}</dd></div>
+        </dl>
+        <Bouton href="/billetterie?pass=jour">{t.bouton}</Bouton>
+        <Eyebrow class="muted">{t.mention}</Eyebrow>
+      </div>
+    </div>
+  </section>
+
+  <section class="listen">
+    <div>
+      <Eyebrow>{t.ecoute.surtitre}</Eyebrow>
+      <h2>{t.ecoute.titre}</h2>
+      {!ecoute && <p>{t.ecoute.texte.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>}
+    </div>
+    {ecoute
+      ? <Bouton href={ecoute} type="secondaire">{t.ecoute.bouton}</Bouton>
+      : <Bouton type="secondaire" disabled>{t.ecoute.boutonIndisponible}</Bouton>}
+  </section>
+
+  <section class="section">
+    <Eyebrow>{t.similaires.surtitre}</Eyebrow>
+    <h2>{t.similaires.titre}</h2>
+    <div class="artist-grid">{similaires.map((a) => <CarteArtiste artiste={a} />)}</div>
+  </section>
+</Base>
+
+<style>
+  .artist-hero { display: flex; flex-direction: column; gap: var(--spacing-2xl); padding: var(--spacing-3xl); background: var(--color-bg-surface); }
+  .breadcrumb { color: var(--color-text-secondary); }
+  .breadcrumb a { color: var(--color-text-primary); text-decoration: underline; text-underline-offset: 3px; }
+  .artist-presentation { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-3xl); align-items: center; }
+  .artist-presentation > :global(img) { width: 100%; height: 560px; object-fit: cover; border-radius: var(--radius-md); }
+  .artist-presentation > div { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-lg); }
+  .accroche { font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; line-height: 1.27; }
+  .bio { color: var(--color-text-secondary); }
+  .bio :global(p + p) { margin-top: var(--spacing-md); }
+  dl { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-lg); }
+  dt { margin-bottom: var(--spacing-sm); color: var(--color-text-secondary); }
+  dd { margin: 0; }
+  .listen { display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-3xl); padding: var(--spacing-3xl); }
+  .listen h2 { margin: var(--spacing-md) 0; font-size: 2rem; }
+  .listen p { color: var(--color-text-secondary); }
+  .artist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-lg); }
+  @media (max-width: 900px) {
+    .artist-hero, .listen { padding: var(--spacing-3xl) 1.25rem; }
+    .artist-presentation { grid-template-columns: 1fr; gap: var(--spacing-xl); }
+    .artist-presentation > :global(img) { height: 420px; }
+    dl { grid-template-columns: 1fr 1fr; }
+    .listen { align-items: flex-start; flex-direction: column; gap: var(--spacing-lg); }
+    .artist-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .artist-presentation > :global(img) { height: 330px; }
+    dl { grid-template-columns: 1fr; }
+  }
+</style>

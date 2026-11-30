@@ -1,0 +1,5 @@
+---
+interface Props { style?: 'accent' | 'neutre' }
+const { style = 'accent' } = Astro.props;
+---
+<span class:list={['tag', style === 'neutre' && 'tag--neutre']}><slot /></span>

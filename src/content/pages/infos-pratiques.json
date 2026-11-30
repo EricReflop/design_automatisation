@@ -1,0 +1,12 @@
+{
+  "titreSeo": "Infos pratiques & FAQ · Marée Sonore",
+  "surtitre": "Préparez votre venue",
+  "titre": "Infos pratiques",
+  "intro": "Tout ce qu’il faut savoir pour profiter du festival, des premiers accords au dernier rappel.",
+  "blocs": [
+    { "surtitre": "01 / Accès", "titre": "Cap sur Reims.", "lignes": ["Le festival se déroule à Reims, Grand Est. Le site est desservi par les transports en commun et dispose de stationnements vélo."] },
+    { "surtitre": "02 / Horaires", "titre": "Trois jours à fond.", "lignes": ["Vendredi : 16 h — 1 h", "Samedi et dimanche : 14 h — 1 h", "Dernière entrée une heure avant la fermeture."] },
+    { "surtitre": "03 / Sur place", "titre": "Rechargez les batteries.", "lignes": ["Bars, restauration végétarienne, fontaines à eau gratuites, vestiaires et poste de secours sont disponibles sur le site."] }
+  ],
+  "faq": { "surtitre": "Questions fréquentes", "titre": "On vous répond." }
+}
