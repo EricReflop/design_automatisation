@@ -1,0 +1,5 @@
+[
+  { "id": "jour", "nom": "Pass 1 jour", "prix": 59, "resume": "Une journée au choix", "avantages": ["Toutes les scènes", "Accès au village festival"], "ordre": 1 },
+  { "id": "trois-jours", "nom": "Pass 3 jours", "prix": 129, "resume": "Trois jours de concerts", "avantages": ["Toutes les scènes", "Le festival sans compromis"], "vedette": true, "ordre": 2 },
+  { "id": "vip", "nom": "VIP", "prix": 249, "resume": "Le pass 3 jours inclus", "avantages": ["Un espace dédié", "Une expérience privilégiée"], "ordre": 3 }
+]

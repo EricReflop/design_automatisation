@@ -1,0 +1,14 @@
+{
+  "filAriane": "Programmation",
+  "labels": { "jour": "Jour", "heure": "Heure", "scene": "Scène" },
+  "bouton": "Réserver ce jour",
+  "mention": "Artiste fictif · Biographie de démonstration",
+  "ecoute": {
+    "surtitre": "Dans les oreilles",
+    "titre": "Le son avant la scène.",
+    "texte": ["Les liens d’écoute seront ajoutés avec la programmation officielle.", "Aucun titre ni lien officiel n’est renseigné pour cet artiste fictif."],
+    "boutonIndisponible": "Écoute bientôt disponible",
+    "bouton": "Écouter"
+  },
+  "similaires": { "surtitre": "À découvrir aussi · Sélection fictive", "titre": "Dans la même énergie.", "nombre": 3 }
+}

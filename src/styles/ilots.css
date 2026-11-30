@@ -1,0 +1,61 @@
+/* Styles des îlots React (organismes interactifs). */
+
+/* Compte à rebours */
+.countdown { display: flex; flex-direction: column; gap: var(--spacing-lg); padding: var(--spacing-xl); background: var(--color-bg-surface); }
+.countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--spacing-lg); }
+.countdown-grid div { display: flex; flex-direction: column; gap: var(--spacing-sm); }
+.countdown-grid strong { font-family: var(--font-display); font-weight: 700; font-size: 3rem; line-height: 1.08; font-variant-numeric: tabular-nums; }
+.countdown-grid .label { color: var(--color-text-secondary); }
+
+/* Newsletter */
+.newsletter { padding: var(--spacing-3xl); background: var(--color-bg-surface); }
+.newsletter h2 { margin-top: var(--spacing-sm); margin-bottom: var(--spacing-xl); }
+.newsletter-texte { margin-bottom: var(--spacing-xl); }
+.newsletter form { display: flex; align-items: end; gap: var(--spacing-md); }
+.newsletter label { flex: 1; display: flex; flex-direction: column; gap: var(--spacing-sm); font-weight: 500; }
+.newsletter input { width: 100%; min-height: 56px; padding: var(--spacing-md) var(--spacing-lg); border: 1px solid var(--color-text-secondary); border-radius: var(--radius-sm); background: transparent; color: var(--color-text-primary); }
+.newsletter input[aria-invalid='true'] { border-color: var(--color-action-primary); }
+.newsletter .button { min-height: 56px; }
+.newsletter-mentions { margin-top: var(--spacing-md); }
+.form-message, .form-success { margin-top: 0.75rem; min-height: 1.5em; }
+.form-message { color: var(--color-action-primary); }
+.form-success { color: var(--color-accent-highlight); }
+
+/* Billetterie */
+.ticketing { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: var(--spacing-2xl); align-items: start; padding: var(--spacing-3xl); }
+.ticket-choice { display: flex; flex-direction: column; gap: var(--spacing-md); margin: 0; padding: 0; border: 0; min-width: 0; }
+.choice { display: grid; grid-template-columns: auto 1fr auto; gap: var(--spacing-lg); align-items: center; padding: var(--spacing-lg); border: 1px solid var(--color-border-default); border-radius: var(--spacing-md); background: var(--color-bg-surface); cursor: pointer; }
+.choice.active { border: 3px solid var(--color-action-primary); }
+.choice:focus-within { box-shadow: 0 0 0 3px var(--color-bg-page), 0 0 0 6px var(--color-accent-highlight); }
+.choice input { accent-color: var(--color-action-primary); width: 20px; height: 20px; }
+.choice input:focus-visible { box-shadow: none; }
+.choice > span { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-sm); }
+.choice strong { font-weight: 500; }
+.choice em { color: var(--color-text-secondary); font-style: normal; }
+.choice b { font-family: var(--font-display); font-size: 2rem; }
+.order { position: sticky; top: 108px; display: flex; flex-direction: column; gap: 1.25rem; padding: var(--spacing-xl); border-radius: var(--radius-lg); background: var(--color-bg-surface-alt); }
+.order h2 { font-size: 2rem; }
+.quantity, .total { display: flex; justify-content: space-between; align-items: center; padding-top: 1.25rem; border-top: 1px solid var(--color-text-secondary); }
+.quantity > div { display: flex; align-items: center; gap: var(--spacing-md); }
+.quantity button { width: 40px; height: 40px; border: 1px solid var(--color-text-primary); border-radius: 50%; background: transparent; color: var(--color-text-primary); cursor: pointer; }
+.quantity button:disabled { opacity: 0.4; cursor: not-allowed; }
+.quantity output { min-width: 2ch; text-align: center; }
+.total strong { font-family: var(--font-display); font-size: 2rem; }
+.confirmation { min-height: 650px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-lg); padding: var(--spacing-3xl); text-align: center; background: var(--color-bg-surface); }
+.confirmation-mark { width: 72px; height: 72px; display: grid; place-items: center; border-radius: 50%; background: var(--color-accent-highlight); color: var(--ink-900); font-size: 2rem; }
+.confirmation > p:not(.eyebrow) { max-width: 560px; color: var(--color-text-secondary); }
+.confirmation > strong { font-family: var(--font-display); font-size: 2rem; }
+
+@media (max-width: 900px) {
+  .countdown { padding: 0; }
+  .countdown-grid { grid-template-columns: repeat(2, 1fr); }
+  .newsletter { padding: var(--spacing-2xl) 1.25rem; }
+  .newsletter form { align-items: stretch; flex-direction: column; }
+  .ticketing { grid-template-columns: 1fr; padding: var(--spacing-3xl) 1.25rem; }
+  .order { position: static; }
+  .choice { grid-template-columns: auto 1fr; }
+  .choice b { grid-column: 2; font-size: 1.5rem; }
+}
+@media (max-width: 420px) {
+  .countdown-grid strong { font-size: 2.25rem; }
+}

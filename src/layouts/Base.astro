@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import Header from '../components/organismes/Header.astro';
+import Footer from '../components/organismes/Footer.astro';
+import BarreReservation from '../components/organismes/BarreReservation.astro';
+import { site } from '../lib/contenu';
+
+interface Props {
+  titre: string;
+  description?: string;
+  /** Barre « Prendre mes billets » collée en bas de l'écran sur mobile. */
+  barreReservation?: false | { label: string; href: string };
+}
+const { titre, description = site.description, barreReservation = site.barreMobile } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0b1224" />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <Header />
+    <main id="contenu"><slot /></main>
+    <Footer />
+    {barreReservation && <BarreReservation {...barreReservation} />}
+  </body>
+</html>
+
+<style>
+  .skip-link { position: fixed; z-index: 100; left: 1rem; top: -5rem; padding: 0.75rem 1rem; background: var(--color-accent-highlight); color: var(--ink-900); border-radius: var(--radius-full); }
+  .skip-link:focus { top: 1rem; }
+</style>

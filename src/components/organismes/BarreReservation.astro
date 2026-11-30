@@ -1,0 +1,17 @@
+---
+import Bouton from '../atomes/Bouton.astro';
+import { site } from '../../lib/contenu';
+interface Props { label?: string; href?: string }
+const { label = site.barreMobile.label, href = site.barreMobile.href } = Astro.props;
+---
+<div class="barre-reservation">
+  <Bouton href={href} taille="l" class="barre-cta">{label}</Bouton>
+</div>
+
+<style>
+  .barre-reservation { display: none; }
+  @media (max-width: 900px) {
+    .barre-reservation { position: sticky; bottom: 0; z-index: 40; display: block; padding: var(--spacing-md) var(--spacing-lg); background: var(--color-bg-surface); border-top: 1px solid var(--color-border-default); }
+    .barre-reservation :global(.barre-cta) { width: 100%; }
+  }
+</style>

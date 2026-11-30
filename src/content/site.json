@@ -1,0 +1,75 @@
+{
+  "nom": "Marée Sonore",
+  "logo": "MARÉE SONORE",
+  "dates": "16—18 juillet 2027",
+  "lieu": "Reims, Grand Est",
+  "ouverture": "2027-07-16T16:00:00+02:00",
+  "contact": "bonjour@mareesonore.fr",
+  "description": "Marée Sonore, festival rock et alternatif à Reims, du 16 au 18 juillet 2027.",
+  "navigation": [
+    {
+      "label": "Programmation",
+      "href": "/programmation"
+    },
+    {
+      "label": "Billetterie",
+      "href": "/billetterie"
+    },
+    {
+      "label": "Infos pratiques",
+      "href": "/infos-pratiques"
+    },
+    {
+      "label": "FAQ",
+      "href": "/infos-pratiques#faq"
+    }
+  ],
+  "boutonReserver": "Réserver",
+  "reseaux": [
+    {
+      "label": "Instagram",
+      "href": "#instagram"
+    },
+    {
+      "label": "Facebook",
+      "href": "#facebook"
+    },
+    {
+      "label": "YouTube",
+      "href": "#youtube"
+    }
+  ],
+  "footer": {
+    "accroche": "Rock & alternative · Reims · 16—18 juillet 2027",
+    "liens": [
+      {
+        "label": "Programmation",
+        "href": "/programmation"
+      },
+      {
+        "label": "Billetterie",
+        "href": "/billetterie"
+      },
+      {
+        "label": "Infos pratiques & FAQ",
+        "href": "/infos-pratiques"
+      }
+    ],
+    "mentions": "© 2027 Marée Sonore · Maquette et programmation fictives."
+  },
+  "newsletter": {
+    "surtitre": "Restez dans le bruit",
+    "titre": "Les annonces avant tout le monde.",
+    "texte": "Programmation, ouverture des ventes, dernières places : recevez l’essentiel de Marée Sonore.",
+    "label": "Adresse e-mail",
+    "placeholder": "vous@exemple.fr",
+    "bouton": "Je m’inscris",
+    "erreur": "Saisissez une adresse e-mail valide.",
+    "succes": "Merci ! Vous êtes bien inscrit·e à la newsletter.",
+    "mentions": "En vous inscrivant, vous acceptez de recevoir nos actualités par e-mail. Désinscription possible à tout moment."
+  },
+  "barreMobile": {
+    "label": "Prendre mes billets",
+    "href": "/billetterie"
+  }
+}

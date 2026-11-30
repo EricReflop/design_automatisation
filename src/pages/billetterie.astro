@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Billetterie from '../components/ilots/Billetterie';
+import { getPass, pages } from '../lib/contenu';
+
+const t = pages.billetterie;
+const pass = (await getPass()).map((p) => ({ id: p.id, nom: p.data.nom, prix: p.data.prix, resume: p.data.resume, vedette: p.data.vedette }));
+const { titreSeo, surtitre, titre, intro, ...textes } = t;
+---
+<Base titre={titreSeo} barreReservation={false}>
+  <PageTitle surtitre={surtitre} titre={titre} intro={intro} />
+  <Billetterie client:load pass={pass} textes={textes} />
+</Base>

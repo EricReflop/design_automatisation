@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import Tag from '../components/atomes/Tag.astro';
+import Eyebrow from '../components/atomes/Eyebrow.astro';
+import Bouton from '../components/atomes/Bouton.astro';
+import CarteArtiste from '../components/molecules/CarteArtiste.astro';
+import CartePass from '../components/molecules/CartePass.astro';
+import CompteARebours from '../components/ilots/CompteARebours';
+import Newsletter from '../components/ilots/Newsletter';
+import { getArtistesEnAvant, getPass, pages, site } from '../lib/contenu';
+
+const t = pages.accueil;
+const artistes = await getArtistesEnAvant(t.programmation.nombre);
+const pass = await getPass();
+---
+<Base titre={t.titreSeo}>
+  <section class="hero">
+    <div class="hero-copy">
+      <Tag>{site.dates}</Tag>
+      <h1>{t.hero.titre.map((ligne, i) => <>{i > 0 && <br />}{ligne}</>)}</h1>
+      <p>{t.hero.texte.map((ligne, i) => <>{i > 0 && <br />}{ligne}</>)}</p>
+      <div class="actions">
+        <Bouton href={t.hero.boutonPrincipal.href}>{t.hero.boutonPrincipal.label}</Bouton>
+        <Bouton href={t.hero.boutonSecondaire.href} type="secondaire">{t.hero.boutonSecondaire.label}</Bouton>
+      </div>
+    </div>
+    <CompteARebours client:load ouverture={site.ouverture} surtitre={t.compteARebours.surtitre} texte={t.compteARebours.texte} />
+  </section>
+
+  <section class="section reveal">
+    <Eyebrow>{t.programmation.surtitre}</Eyebrow>
+    <h2>{t.programmation.titre}</h2>
+    <div class="artist-grid">
+      {artistes.map((a) => <CarteArtiste artiste={a} />)}
+    </div>
+  </section>
+
+  <section class="stats">
+    {t.chiffres.items.map(({ valeur, label }) => (
+      <div><strong>{valeur}</strong><span class="label">{label}</span></div>
+    ))}
+    <div>
+      <h2>{t.chiffres.titre.map((ligne, i) => <>{i > 0 && <br />}{ligne}</>)}</h2>
+      <p>{t.chiffres.note}</p>
+    </div>
+  </section>
+
+  <section class="section section--alt reveal">
+    <Eyebrow>{t.billetterie.surtitre}</Eyebrow>
+    <h2>{t.billetterie.titre}</h2>
+    <div class="ticket-grid">
+      {pass.map((p) => <CartePass pass={p} tagVedette={t.billetterie.tagVedette} boutonVedette={t.billetterie.boutonVedette} bouton={t.billetterie.bouton} />)}
+    </div>
+  </section>
+
+  <section class="section practical-preview">
+    <Eyebrow>{t.infos.surtitre}</Eyebrow>
+    <h2>{t.infos.titre}</h2>
+    <div class="practical-grid">
+      {t.infos.blocs.map((b) => (
+        <p><span class="label muted">{b.label}</span>{b.lignes.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
+      ))}
+    </div>
+    <Bouton href={t.infos.bouton.href} type="secondaire">{t.infos.bouton.label}</Bouton>
+  </section>
+
+  <Newsletter client:visible {...site.newsletter} />
+</Base>
+
+<style>
+  .hero { min-height: 536px; display: grid; grid-template-columns: 1fr 520px; gap: var(--spacing-3xl); align-items: center; padding: var(--spacing-4xl) var(--spacing-3xl); background: var(--color-bg-surface); }
+  .hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-lg); }
+  .hero h1 { font-weight: 800; font-size: 4.5rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--spacing-md); }
+
+  .artist-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--spacing-lg); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--spacing-2xl); padding: var(--spacing-3xl); background: var(--color-action-primary); color: var(--ink-900); }
+  .stats > div { display: flex; flex-direction: column; gap: var(--spacing-sm); align-items: flex-start; }
+  .stats strong { font-family: var(--font-display); font-weight: 800; font-size: 4.5rem; line-height: 1; }
+  .stats h2 { font-size: 2rem; }
+
+  .ticket-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-lg); }
+
+  .practical-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-2xl); margin-bottom: var(--spacing-xl); }
+  .practical-grid p { display: flex; flex-direction: column; gap: var(--spacing-md); }
+
+  @media (max-width: 900px) {
+    .hero { min-height: auto; grid-template-columns: 1fr; gap: var(--spacing-2xl); padding: var(--spacing-3xl) 1.25rem; }
+    .hero h1 { font-size: 3.5rem; }
+    .artist-grid, .ticket-grid, .practical-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; gap: var(--spacing-xl); padding: var(--spacing-2xl) 1.25rem; }
+    .stats strong { font-size: 3.5rem; }
+    .stats h2 { font-size: 1.5rem; }
+    .stats > div:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 420px) {
+    .hero h1 { font-size: 3rem; }
+    .actions { width: 100%; flex-direction: column; align-items: stretch; }
+  }
+</style>

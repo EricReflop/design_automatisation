@@ -1,0 +1,37 @@
+/*
+ * Atomes partagés entre composants Astro et îlots React (Figma › 2 · Atomes).
+ */
+
+/* Bouton · Type = Primaire | Secondaire | Inverse · Taille = M | L · État = Défaut | Hover | Focus | Désactivé */
+.button {
+  min-height: 44px;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-sm);
+  padding: 0.75rem var(--spacing-lg);
+  border: 2px solid var(--color-action-primary);
+  border-radius: var(--radius-full);
+  background: var(--color-action-primary);
+  color: var(--color-text-on-action);
+  font-family: var(--font-body); font-weight: 700; font-size: 1rem; line-height: 1.25rem; letter-spacing: 0.01em;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s, color 0.2s, border-color 0.2s;
+}
+.button:hover { transform: translateY(-2px); background: var(--color-action-primary-hover); border-color: var(--color-action-primary-hover); }
+.button--l { min-height: 56px; padding: 1rem var(--spacing-xl); }
+.button--secondaire { border-color: var(--color-action-outline); background: transparent; color: var(--color-action-outline); }
+.button--secondaire:hover { background: var(--color-action-outline); border-color: var(--color-action-outline); color: var(--color-bg-page); }
+.button--inverse { border-color: var(--color-bg-inverse); background: var(--color-bg-inverse); color: var(--color-text-on-inverse); }
+.button--inverse:hover { background: transparent; color: var(--color-bg-inverse); border-color: var(--color-bg-inverse); }
+.button:disabled, .button[aria-disabled='true'] { opacity: 0.65; cursor: not-allowed; transform: none; }
+.button--secondaire:disabled:hover { background: transparent; color: var(--color-action-outline); }
+
+/* Tag · Style = Accent | Neutre */
+.tag {
+  display: inline-flex; width: fit-content; align-items: center; min-height: 24px;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-full);
+  background: var(--color-accent-highlight); color: var(--ink-900);
+  font-family: var(--font-mono); font-weight: 500; font-size: 0.75rem; line-height: 1rem;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.tag--neutre { background: var(--color-bg-surface-alt); color: var(--color-text-primary); }
